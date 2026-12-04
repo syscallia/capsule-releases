@@ -14,24 +14,39 @@ Linux on x86_64, its checksums, and the installer.
 curl -fsSL https://github.com/syscallia/capsule-releases/releases/latest/download/install.sh | sh
 ```
 
-It needs Linux on x86_64, git, and Docker or Podman. The installer asks for
-no special rights and puts nothing outside your home directory. It:
+It needs Linux on x86_64, git, and Docker or Podman. The script asks for no
+special rights and puts nothing outside your home directory:
 
-1. checks the machine, and installs nothing if something is missing;
-2. downloads the program and the release's checksums, and checks the one
-   against the other;
-3. puts the program in `~/.local/bin`, and says so when that directory is
-   not on your `PATH`;
-4. has the program build its agent image (`capsule agent image build`): a
-   few minutes the first time, and it needs the network.
-
-The same line upgrades.
+1. it downloads the program and the release's checksums, checks the one
+   against the other, and that the program runs here;
+2. it runs `capsule install` from the download. That checks that git and
+   Docker or Podman are there (and installs nothing if not), puts the
+   program in `~/.local/bin` (saying so when that directory is not on your
+   `PATH`), and builds its agent image: a few minutes the first time, and
+   it needs the network.
 
 | Set | To |
 |---|---|
-| `CAPSULE_VERSION=0.1.0` | Install that version, not the latest |
+| `CAPSULE_VERSION=0.1.1` | Install that version, not the latest |
 | `CAPSULE_INSTALL_DIR=<dir>` | Install in another directory than `~/.local/bin` |
 | `CAPSULE_SKIP_IMAGE=1` | Leave the agent image for later |
+
+## Upgrade
+
+```bash
+capsule upgrade           # to the latest release, when it is newer
+capsule upgrade --check   # only says whether one is out
+```
+
+Capsule also asks by itself: when its TUI starts and a newer release is out,
+it asks once whether to upgrade (`y` is the yes; any other key is a no).
+The look is one request to github.com, at most once a day, and
+`CAPSULE_UPGRADE_CHECK=off` turns it off.
+
+An upgrade downloads the release's program, checks it against the release's
+checksums and that it is the version it was fetched as, and has it install
+itself where the old one is. It only goes forward. The line above upgrades
+as well.
 
 ## First steps
 
@@ -56,9 +71,10 @@ capsule tui
 - `SHA256SUMS`, the checksums of the program and of the installer;
 - `install.sh`, the installer.
 
-The installer's check against the checksums catches a download that was cut
-short or altered on the way. It says nothing about the release itself: the
-program and its checksums come from the same place.
+The check against the checksums, by the script and by an upgrade, catches a
+download that was cut short or altered on the way. It says nothing about
+the release itself: the program and its checksums come from the same place.
+Releases are not signed.
 
 ## Uninstall
 
