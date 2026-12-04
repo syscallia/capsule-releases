@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "set": "da73e0aa59af56a5c02239824987b0a300ee33f433d4ec54007bd2748ad2098f",
+  "skills": [
+    {
+      "name": "dev-workflow",
+      "description": "How a development task is planned, split, verified and reported.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "37f84bebc22b91d269dc98b5208b04a0935c0a7c6a7d14bf1a79b2ae0edd4ecd",
+          "size": 1853
+        }
+      ]
+    }
+  ]
+}
