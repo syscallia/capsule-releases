@@ -19,17 +19,22 @@ special rights and puts nothing outside your home directory:
 
 1. it downloads the program and the release's checksums, checks the one
    against the other, and that the program runs here;
-2. it runs `capsule install` from the download. That checks that git and
-   Docker or Podman are there (and installs nothing if not), puts the
-   program in `~/.local/bin` (saying so when that directory is not on your
-   `PATH`), and builds its agent image: a few minutes the first time, and
-   it needs the network.
+2. it runs `capsule install` from the download, which puts nothing in place
+   before the machine was shown to have what Capsule needs: git and Docker
+   or Podman are there, the container runtime answers, the agent image
+   builds (a few minutes the first time, and it needs the network), and
+   agents run in it, in containers of their own (some twenty seconds of
+   checks, each said on a line). Only then is the program put in
+   `~/.local/bin` (it says so when that directory is not on your `PATH`).
+
+If a requirement is not met, it says which, and the machine is left as it
+was: nothing is installed, and a Capsule that was there stays, with its
+agent image.
 
 | Set | To |
 |---|---|
-| `CAPSULE_VERSION=0.1.1` | Install that version, not the latest |
+| `CAPSULE_VERSION=0.1.2` | Install that version, not the latest |
 | `CAPSULE_INSTALL_DIR=<dir>` | Install in another directory than `~/.local/bin` |
-| `CAPSULE_SKIP_IMAGE=1` | Leave the agent image for later |
 
 ## Upgrade
 
@@ -45,21 +50,18 @@ The look is one request to github.com, at most once a day, and
 
 An upgrade downloads the release's program, checks it against the release's
 checksums and that it is the version it was fetched as, and has it install
-itself where the old one is. It only goes forward. The line above upgrades
-as well.
+itself where the old one is: after the same checks of the machine as a
+first install, and not at all if one fails (the old version stays). It only
+goes forward. The line above upgrades as well.
 
 ## First steps
 
-```bash
-capsule doctor     # checks this machine; needs no API key
-```
-
 Agents need a Cursor API key: put the line `CURSOR_API_KEY=<key>` in the
-file `~/.config/capsule`, and keep that file to yourself (`chmod 600`). Then,
-in a git repository:
+file `~/.config/capsule`, and keep that file to yourself (`chmod 600`). Then:
 
 ```bash
-capsule tui
+capsule doctor     # checks the key (and the machine again)
+capsule tui        # in a git repository
 ```
 
 `capsule --help` lists the commands.
