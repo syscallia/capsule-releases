@@ -5,8 +5,9 @@ worker agents do the work on the models it picks, and tries things in
 throwaway containers. Your machine only runs Capsule and a container runtime;
 nothing an agent does reaches your files until you promote its workspace.
 
-This repository holds Capsule's releases and nothing else: the program for
-Linux on x86_64, its checksums, and the installer.
+This repository holds what Capsule publishes and nothing else: its releases
+(the program for Linux on x86_64, its checksums, and the installer), and its
+[skills](skills/).
 
 ## Install
 
@@ -53,6 +54,30 @@ checksums and that it is the version it was fetched as, and has it install
 itself where the old one is: after the same checks of the machine as a
 first install, and not at all if one fails (the old version stays). It only
 goes forward. The line above upgrades as well.
+
+## Skills
+
+A skill is a way of working, written down once (how a task is planned and
+checked, how a release is cut) for the agents of a run to follow. Capsule's
+skills are in [`skills/`](skills/): each is a directory with a `SKILL.md`,
+in the format Cursor and Claude Code use, and `index.json` names every file
+with its SHA-256.
+
+```bash
+capsule skills update          # fetch them: each file is checked against the index
+capsule skills                 # the skills here, and the ones every run follows
+```
+
+Capsule fetches nothing by itself. When its TUI starts and the skills here
+are not the ones it keeps, it asks once whether to fetch them (`y` is the
+yes; any other key is a no). You name the skills a run follows: `/skill
+<name>` in the TUI, `--skill <name>` for `capsule leader run`, or
+`CAPSULE_SKILLS=<names>` for every run. The lead agent is given those in
+full, and the list of the others.
+
+Skills are not signed: the check against the index catches a download that
+was cut short or altered on the way, and says nothing about this repository
+itself.
 
 ## First steps
 
