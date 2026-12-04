@@ -1,0 +1,74 @@
+# Capsule
+
+Capsule runs Cursor agents in containers. A lead agent takes your goal, has
+worker agents do the work on the models it picks, and tries things in
+throwaway containers. Your machine only runs Capsule and a container runtime;
+nothing an agent does reaches your files until you promote its workspace.
+
+This repository holds Capsule's releases and nothing else: the program for
+Linux on x86_64, its checksums, and the installer.
+
+## Install
+
+```bash
+curl -fsSL https://github.com/syscallia/capsule-releases/releases/latest/download/install.sh | sh
+```
+
+It needs Linux on x86_64, git, and Docker or Podman. The installer asks for
+no special rights and puts nothing outside your home directory. It:
+
+1. checks the machine, and installs nothing if something is missing;
+2. downloads the program and the release's checksums, and checks the one
+   against the other;
+3. puts the program in `~/.local/bin`, and says so when that directory is
+   not on your `PATH`;
+4. has the program build its agent image (`capsule agent image build`): a
+   few minutes the first time, and it needs the network.
+
+The same line upgrades.
+
+| Set | To |
+|---|---|
+| `CAPSULE_VERSION=0.1.0` | Install that version, not the latest |
+| `CAPSULE_INSTALL_DIR=<dir>` | Install in another directory than `~/.local/bin` |
+| `CAPSULE_SKIP_IMAGE=1` | Leave the agent image for later |
+
+## First steps
+
+```bash
+capsule doctor     # checks this machine; needs no API key
+```
+
+Agents need a Cursor API key: put the line `CURSOR_API_KEY=<key>` in the
+file `~/.config/capsule`, and keep that file to yourself (`chmod 600`). Then,
+in a git repository:
+
+```bash
+capsule tui
+```
+
+`capsule --help` lists the commands.
+
+## What a release holds
+
+- `capsule-x86_64-linux`, the program, linked statically: it runs on any
+  Linux of that architecture, whatever C library the system has;
+- `SHA256SUMS`, the checksums of the program and of the installer;
+- `install.sh`, the installer.
+
+The installer's check against the checksums catches a download that was cut
+short or altered on the way. It says nothing about the release itself: the
+program and its checksums come from the same place.
+
+## Uninstall
+
+```bash
+capsule uninstall --dry-run   # says what there is and what would be asked; changes nothing
+capsule uninstall
+```
+
+It removes the agent image, what Capsule keeps between starts and the
+program. It asks before touching anything of yours: each workspace of the
+repositories Capsule was used in, shown with the work in it that was never
+promoted; the transcripts of the runs; your settings file, which is kept
+unless you say yes.
