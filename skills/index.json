@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "set": "da73e0aa59af56a5c02239824987b0a300ee33f433d4ec54007bd2748ad2098f",
+  "set": "b4d0a9fdc96db97abecafc315e73d73d78745b6c500d20120015a20ccd229028",
   "skills": [
     {
       "name": "dev-workflow",
@@ -10,6 +10,17 @@
           "path": "SKILL.md",
           "sha256": "37f84bebc22b91d269dc98b5208b04a0935c0a7c6a7d14bf1a79b2ae0edd4ecd",
           "size": 1853
+        }
+      ]
+    },
+    {
+      "name": "factory",
+      "description": "Run the ten-step software factory pipeline as its orchestrator. Use when a factory event arrives (issue opened or accepted, brief or spec approved, pull request state change, release approval, fix request) to decide which role agent to start next, enforce the gates, and escalate to the product owner.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9b266342ab05b29d69770c1c5d4efeb6aecfa00af127188d12be0a633c91d70f",
+          "size": 10046
         }
       ]
     }
